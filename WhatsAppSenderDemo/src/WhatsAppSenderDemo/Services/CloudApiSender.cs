@@ -51,7 +51,8 @@ public sealed class CloudApiSender : IWhatsAppSender
         }
         catch (TaskCanceledException) when (!ct.IsCancellationRequested)
         {
-            return SendOutcome.Fail("Zaman aşımı", retryable: true);
+            // İstek karşıya ulaşmış olabilir; yeniden denemek aynı mesajı iki kez gönderebilir.
+            return SendOutcome.Fail("Zaman aşımı, mesaj gitmiş olabilir", retryable: false);
         }
         catch (HttpRequestException ex)
         {
